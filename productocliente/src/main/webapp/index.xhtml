@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core">
+<h:head>
+    <title>Gestion de Cuentas</title>
+</h:head>
+<h:body>
+    <h2>Gestion de Cuentas</h2>
+    <h:form>
+        <h:panelGrid columns="2" style="margin-bottom:10px">
+            <h:outputText value="Codigo:"/>
+            <h:inputText value="#{cuentaBean.codigo}"/>
+
+            <h:outputText value="Nombre:"/>
+            <h:inputText value="#{cuentaBean.nombre}"/>
+
+            <h:outputText value="Tipo de cuenta:"/>
+            <h:inputText value="#{cuentaBean.tipoCuenta}"/>
+        </h:panelGrid>
+
+        <h:commandButton value="Insertar"  action="#{cuentaBean.insertar}"  style="margin-right:5px"/>
+        <h:commandButton value="Buscar"    action="#{cuentaBean.buscar}"    style="margin-right:5px"/>
+        <h:commandButton value="Modificar" action="#{cuentaBean.modificar}" style="margin-right:5px"/>
+        <h:commandButton value="Eliminar"  action="#{cuentaBean.eliminar}"  style="margin-right:5px"/>
+        <h:commandButton value="Listar"    action="#{cuentaBean.listar}"    style="margin-right:5px"/>
+
+        <h:dataTable value="#{cuentaBean.cuentas}" var="cta" border="1"
+                     style="margin-top:20px" cellpadding="5">
+            <h:column>
+                <f:facet name="header">Codigo</f:facet>
+                #{cta.codigo}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Nombre</f:facet>
+                #{cta.nombre}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Tipo de cuenta</f:facet>
+                #{cta.tipoCuenta}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Acciones</f:facet>
+                <h:commandButton value="Seleccionar" action="#{cuentaBean.seleccionar(cta)}" style="margin-right:3px"/>
+                <h:commandButton value="Eliminar"    action="#{cuentaBean.eliminarFila(cta.codigo)}"/>
+            </h:column>
+        </h:dataTable>
+    </h:form>
+</h:body>
+</html>
